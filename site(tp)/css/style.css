@@ -1,0 +1,547 @@
+/* =====PARAMÈTRES GÉNÉRAUX====== */
+*{
+    box-sizing: border-box;
+}
+
+/* Inclut les bordures et le padding dans la largeur. */
+body {
+    margin: 0;
+    font: 14px/1.5 system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, .navbar-brand {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Supprime les marges automatiques pour maîtriser les espacements. */ 
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Les liens héritent de la couleur du parent. */
+img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+
+/* ======BARRE DE NAVIGATION======= */
+.navbar {
+    display: flex; /* Place le logo et le menu sur une même ligne. */
+    align-items: center; /* Centre verticalement le logo et les liens. */
+    gap: 24px; /* Sépare le logo du menu. */
+    padding: 12px 4%; /* Ajoute de l'espace aux quatre côtés. */
+    min-height: 64px;/* Donne une hauteur confortable à l'en-tête. */
+    background: linear-gradient(rgb(45, 231, 48),  rgba(145, 176, 158, 0.977));  /* Définit le fond gris clair. */
+    position: relative;
+    z-index: 100;
+}
+
+/* ===========LOGO=========== */
+.brand {
+    color: #f4d404;
+    display: flex; /* Aligne le logo image et le nom, si les deux sont utilisés. */
+    align-items: center; /* Centre verticalement le contenu du logo. */
+    gap: 8px; /* Sépare l'image du nom. */
+    order: 0; /* Logo à gauche (avant le menu) ; utiliser order: 2 pour le placer à droite. */
+    font-weight: 750; /* Met le nom en gras. */
+    font-size: 30px; /* Agrandit le nom du site. */
+    text-decoration: none; /* Supprime le soulignement. */
+    white-space: nowrap; /* Empêche le nom de se couper. */
+}
+/*=====Fin du style du logo.====*/
+
+/*========Image du logo.=======*/
+.brand img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+/* Dimensions du logo image facultatif. */
+
+
+/* ======LIENS DE NAVIGATION======= */
+.navbar nav {
+    display: flex; /* Dispose les liens horizontalement.  */
+    flex: 1; /* Occupe l'espace libre après le logo. */
+    order: 1; /* Place le menu après le logo par défaut.  */
+    justify-content: flex-end;
+    align-items: center; /* Aligne verticalement les liens.  */
+    gap: 24px; /* Définit l'espace horizontal entre les liens.  */
+    flex-wrap: wrap; /* Autorise le retour à la ligne si nécessaire.  */
+}
+
+/*=====HYPER TEXTE DE NAVIGATION====*/
+.navbar nav a {
+    text-decoration:none; /* Supprime le soulignement des liens. */
+    color: #fff; /* Définit la couleur normale des liens. */
+    font-size: 18px; /* Agrandit les liens du menu. */
+    font-weight: 600; /* Améliore leur lisibilité. */
+    /* padding: 5px 0; Augmente la zone cliquable. */
+    text-transform: uppercase;  /* Transforme les textex des liens de navigation en majuscule */
+    background: linear-gradient( rgba(138, 182, 156, 0.977), rgb(45, 231, 48));  /* Définit le fond gris clair. */
+    padding: 3px;
+    border-radius: 50px;
+}
+.navbar nav a:hover, 
+.navbar nav a[aria-current] {
+    color: #fadd24;
+    border: 2px solid #fcdf04;
+    padding: 5px;
+    font-weight: 700px;
+}
+/* Fin du style des liens. */
+
+
+/* =========CASE À COCHER========== */
+/* On masque visuellement la checkbox */
+.menu-checkbox {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+}
+
+/* ========BOUTON HAMBURGER========= */
+/* Caché par défaut sur les grands écrans */
+.hamburger {
+    border: 2px solid #fcdf04;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+}
+
+.hamburger:hover {
+    border: 4px solid #fcdf04;
+    background: linear-gradient(90deg, transparent, rgba(194, 193, 191, 0.966), transparent);
+}
+
+/* Création des trois barres */
+.hamburger span {
+    border: 2px solid #fcdf04;
+    display: block;
+    width: 28px;
+    height: 3px;
+    background: #212529;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+
+/* =========RESPONSIVE DESIGN========== */
+/* S'active lorsque la fenêtre fait 1200px ou moins */
+
+@media screen and (max-width: 1200px) {
+/* Barre de navigation */
+.navbar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    
+}
+
+/* Affichage du bouton hamburger */
+.hamburger {
+    display: flex;
+    order: 1;
+}
+
+/* Masquer les liens par défaut (Toute la case cachée */
+.navbar nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0px;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(90deg, transparent, rgb(88, 240, 90), transparent);
+    gap: 20px;
+    padding: 20px;
+    border: 2px solid #fcdf04;
+}
+
+/* Afficher les liens lorsque la checkbox est cochée */
+.menu-checkbox:checked ~ nav {
+    display: flex;
+}
+
+/* Transformation du hamburger en croix */
+.menu-checkbox:checked + 
+.hamburger span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.menu-checkbox:checked + 
+.hamburger span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-checkbox:checked + 
+.hamburger span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+/* Ajustement de la taille des liens */
+.navbar nav a {
+    font-size: 20px;
+    }
+}
+/*=============FIN DE L'EN TETE===========*/
+
+/*=========IMAGE ET TEXTE D'ACCUEIL=========*/
+.image-container {
+    position: relative;
+    width: 100%;
+    height: 550px;
+    overflow: hidden;
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.image-text {
+    position: absolute;
+    background: linear-gradient(rgba(20,40,28,.55), rgba(20,40,28,.75)), url('../images/hero.svg') center/cover no-repeat;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    color:#fff;
+}
+
+.image-text .sur-titre {
+    color: #c8963e;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: .9rem;
+}
+
+.image-text h1 {
+    font-family: 'Playfair Display', serif;
+    margin: 0;
+    font-size: clamp(2.4rem, 6vw, 3.2rem);
+    font-weight: 600px;
+}
+
+.image-text h2 { 
+    max-width: 400px; 
+    margin: 1rem; 
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.image-text p { 
+    max-width: 400px; 
+    font-size: 18px;
+    font-weight: 400;
+}
+
+/*=========SECTION=========*/
+section {
+    padding: 50px;
+    background: linear-gradient(rgb(255, 255, 255));  /* Définit le fond gris clair. */
+}
+
+/*==TITRE DE LA SECTION==*/
+.titre-section {
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 30px;
+    color: #013d0c;
+    font-weight: 700;
+}
+
+/*==LE TRAIT==*/
+.titre-section .trait {
+    width: 200px; 
+    height: 3px;
+    background: #fadd24;
+    margin: .8rem auto 0;
+}
+
+/*==CONTAINER==*/
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));/* Reduction de la fenêtre élancement des case*/
+    gap: 50px;
+    max-width: 100%;
+    margin: 20px;
+}
+
+/*==LES ICONES==*/
+.icone {
+    border-radius: 100px;
+    font-size: 60px;
+}
+
+/*==LES CASES DES ICONES==*/
+.block {
+    border: 1px solid #fcdf04;
+    border-radius: 16px;
+    padding: 40px 30px;
+    text-align: center;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/*==ANNIMATION DES ICONES==*/
+.block::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+}
+
+/*==ANNIMATION DES CASES DES ICONES (VERT GIZ)==*/
+.block:hover {
+    background: linear-gradient(rgb(45, 231, 48), rgba(145, 176, 158, 0.977));  /* Définit le fond gris clair. */
+    transform: translateY(-10px);
+}
+
+/*==TITRES EN DESSOUS DES ICONES==*/
+.block h3 {
+    color: rgb(4, 56, 15); 
+    font-size: 24px;
+    margin-bottom: 15px;
+    font-weight: 600;
+    }
+
+/*==PARAGRAPH EN DESSOUS DES TITRES==*/
+.block p {
+    color: rgb(4, 56, 15); 
+    font-size: 18px;
+    border-color: rgba(6, 83, 6, 0.982);
+    line-height: 1.6;
+}
+
+.toucher_mot {
+    border: 1px solid #fcdf04;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 300;
+    color: rgb(4, 56, 15); 
+    border-radius: 50px;
+}
+
+.toucher_mot:hover {
+    border: 3px solid #fcdf04;
+    background: linear-gradient(rgb(45, 231, 48), rgba(145, 176, 158, 0.977));  /* Définit le fond gris clair. */
+}
+
+/*==La LIGNE DE SEPARATION==*/
+.golden-hr {
+    border: none;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #FFD700, transparent);
+    margin: 10px 0;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    }
+
+/*==PRESENTATION==*/
+.img_restau {
+    background: #fff;
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,.08);
+    transition: transform .3s, box-shadow .3s;
+    height: 100%;
+}
+.img_restau:hover {
+    border: 3px solid #fcdf04;
+    /*background: #f1e8d4;*/
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0,0,0,.15);
+    background: linear-gradient(rgb(45, 231, 48), rgba(145, 176, 158, 0.977));  /* Définit le fond gris clair. */
+}
+
+.img_restau img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background: #f3ead6;
+}
+
+.img_restau h3 {
+    text-align: center;
+    color: rgb(4, 56, 15); 
+    font-size: 25px;
+    border-color: rgba(6, 83, 6, 0.982);
+    line-height: 1.6;
+}
+
+.small {
+    text-align: center;
+    color: rgb(4, 56, 15); 
+    font-size: 18px;
+    border-color: rgba(6, 83, 6, 0.982);
+    line-height: 1.6;
+}
+
+.prix {
+    font-weight: 900;
+    font-size: 20px;
+    color: rgb(128, 31, 31);
+}
+
+.par_plat {
+    margin: 2px;
+    color: rgb(4, 56, 15); 
+    font-size: 12px;
+}
+
+.carte-plat .card-body h3 {
+    color: rgb(4, 56, 15); 
+    font-size: 24px;
+    margin-bottom: 15px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/*=========POUR D'AUTRES PAGE========*/
+.image-container_b {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+}
+
+.image-container_b img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-text_b {
+    position: absolute;
+    background: linear-gradient(rgba(20,40,28,.55), rgba(20,40,28,.75)), url('../images/hero.svg') center/cover no-repeat;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+    min-height: 50vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.image-text_b .sur-titre {
+    color: #c8963e;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: .9rem;
+}
+
+.image-text_b .sur-titre {
+    color: #c8963e;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: .9rem;
+}
+
+.image-text_b h1 {
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 600px;
+}
+
+.image-text_b .paragraphe { 
+    max-width: 400px; /*block des lettres*/
+    font-size: 18px;
+    font-weight: 400;
+    margin: 1rem; 
+}
+
+.section_a {
+    font-size: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 100px;
+    margin: 0%;
+    padding: 15px;
+    width: 200px;
+    transition: left 0.5s ease;
+    border-radius: 100px;
+    border: 2px solid #fff;
+    color: #fff;
+    border-radius: 50px;
+    padding: .7rem 1.8rem;
+    font-weight: 700;
+}
+
+
+.section_b {
+    color: #fcfcf9;
+    font-size: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 100px;
+    margin: 0%;
+    padding: 15px;
+    width: 200px;
+    background: linear-gradient(90deg, transparent, rgba(194, 193, 191, 0.966), transparent);
+    transition: left 0.5s ease;
+    border-radius: 100px;
+}
+
+.section_a:hover {
+    background: linear-gradient(rgb(45, 231, 48), rgba(145, 176, 158, 0.977));  /* Définit le fond gris clair. */
+    border: 2px solid #fcdf04;
+    color: #fcdf04;
+}
+
+table {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 90%;
+}
+
+.tab-en-tete {
+    font-size: 30px;
+    font-weight: 600;
+    color: rgb(4, 56, 15); 
+}
+
+.tab-corps {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+footer {
+    background: linear-gradient( rgba(138, 182, 156, 0.977), rgb(45, 231, 48));  /* Définit le fond gris clair. */
+    color: #fcdf04;
+    border: 2px solid #fcdf04;
+    font-size: 18px;
+    text-align: center;
+}
+/*=======FIN DE L'IMAGE ET TEXTE D'ACCUEIL=======*/

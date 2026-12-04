@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css" meta="screen">
+    <title>Restaurant La Grappe</title>
+</head>
+<body>
+    <!-- Début de la partie visible de la page. -->
+    <header class="navbar" id="accueil"> <!-- En-tête de la page avec son identifiant de navigation. -->
+    
+        <!-- Logo textuel du restaurant à gauche par défaut, grâce à order: 0. -->
+        <a class="brand" href="#accueil">
+        <img src="logos/logo.jpg" alt="Logo Restaurant">  
+        <span>La Grappe</span> <!-- Nom du site ; retirer ce span pour afficher uniquement le logo image. -->
+        </a> <!-- Fin du logo et du lien de retour à l'accueil. -->
+    
+        <!--Case à cocher : conserve l’état du menu.-->
+        <input type="checkbox" 
+        id="menu-toggle" 
+        class="menu-checkbox" 
+        aria-label="Afficher le menu" 
+        aria-controls="menu">
+    
+        <!-- Bouton hamburger -->
+        <label for="menu-toggle" class="hamburger" aria-hidden="true">
+            <span></span> <!--Première barre.-->
+            <span></span> <!--Deuxième barre.-->
+            <span></span> <!--Troisième barre.-->
+        </label> <!--Fin du hamburger.-->
+    
+    <!--Liens de navigation du site -->
+        <nav id="menu" aria-label="Navigation principale"> <!--Regroupe les liens de navigation.-->
+            <a href="#accueil" aria-current="page">Accueil</a><!--Amène vers la page d'accueil.-->
+            <a href="Ambiances.html">Ambiances </a> <!-- Amène vers la page de présentation.-->
+            <a href="Menu.html">Notre Ménu</a> <!-- Amène vers la page du ménu.-->
+            <a href="Specialite.html">Spécialité</a> <!-- Amène vers la page des spécialités.-->
+            <a href="Contact.html">Contacts</a> <!--Amène vers la page de contact-->
+        </nav> <!--Fin de la navigation.-->
+    
+    </header> <!--Fin de l'en-tête.-->
+
+    <div class="image-container">
+        <img src="photos/img-accueil.jpg" alt="Accueil du Restaurant La Grappe">
+        <div class="image-text">
+            <p class="sur-titre">Cuisine congolaise &bull; Kinshasa</p>
+            <h1><i> Bienvenue chez La Grappe</i></h1>
+            <h2>Le goût de l'execellence, le plaisir à chaque bouchée<h2>
+            <p>
+                Nous vous proposons une expérience culinaire agréable, basée sur la restauration rapide,
+                le goût et l'accueil de nos clients.
+            </p>
+            
+            <div>
+                <a href="menu.html" class="section_a">Découvrir le menu</a>
+            </div>
+        </div>
+    </div>
+
+<hr class="golden-hr">
+
+
+    <section>
+        <div class="titre-section">
+            <h2>Pourquoi nous choisir ?</h2>
+            <div class="trait"></div>
+        </div>
+
+        <div class="container">
+            <div class="block">
+            <div class="icone">🍲</div>
+            <h3>Recettes traditionnelles</h3>
+            <p>Moambe, pondu, liboke : des plats mijotés lentement selon la tradition.</p>
+            </div>
+
+            <div class="block">
+            <div class="icone">🌿</div>
+            <h3>Produits frais et locaux</h3>
+            <p>Nos légumes, poissons et viandes sont sélectionnés chaque matin auprès de producteurs locaux.</p>
+            </div>
+
+            <div class="block">
+            <div class="icone">🎶</div>
+            <h3>Ambiance conviviale</h3>
+            <p>Un cadre élégant et accueillant, idéal pour les repas en famille, entre amis ou entre collègues.</p>
+            </div>
+        </div>
+        </div>
+    </section>
+<hr class="golden-hr">
+    <section>
+        <div class="titre-section">
+            <h2>Notre Restaurant</h2>
+            <div class="trait"></div>
+        </div>
+
+        <div class="container">
+            <div>
+                <div class="img_restau">
+                    <img src="photos/restau-1.jpg" alt="Moambe de poulet" loading="lazy">
+                </div>
+            </div>
+
+            <div>
+                <div class="img_restau">
+                    <img src="photos/restau-2.jpg" alt="Poisson braisé" loading="lazy">
+                </div>
+            </div>
+
+            <div>
+                <div class="img_restau">
+                    <img src="photos/restau-3.jpg" alt="Pondu au poisson fumé" loading="lazy">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="toucher_mot">
+            <h3>
+                Découvrez nos spécialité, notre ambiance et nos horaires. Nous sommes heureux de vous accueillir.
+            </h3>
+        </div>
+    </section>
+
+    <footer>
+        <div class="pied">
+            <Address>La grappe--Congo Kinshasa--Université de Kinshasa</Address>
+        </div>
+    </footer>
+</body>
+</html>
